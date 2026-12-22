@@ -69,6 +69,7 @@ textarea{resize:vertical;min-height:92px;font-family:var(--serif);font-size:16px
 .chip{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink-2);text-align:left}
 .chip:hover{border-color:var(--ink-3);color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.examples .chip{border-radius:10px;line-height:1.35;padding:7px 11px}
 .lineups{display:flex;flex-wrap:wrap;gap:6px}
 
 .btn{border:1px solid var(--rule);background:var(--panel);border-radius:9px;padding:10px 15px;cursor:pointer;font-weight:500;min-height:42px}
@@ -123,8 +124,12 @@ details.more>.inner{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 .round-mark::before,.round-mark::after{content:"";height:1px;background:var(--rule);flex:1}
 .speech{max-width:640px;border-left:3px solid var(--c);padding:2px 0 2px 18px}
 .speech.right{align-self:flex-end;border-left:0;border-right:3px solid var(--c);padding:2px 18px 2px 0}
-.who{font-weight:600;font-size:14px;color:var(--c);display:flex;gap:8px;align-items:baseline}
+.who{font-weight:600;font-size:14px;color:var(--c);display:flex;gap:8px;align-items:center}
 .who em{font-style:normal;font-weight:400;color:var(--ink-3);font-size:12px}
+.speech.right .who{flex-direction:row-reverse;text-align:right}
+.speech.right .body{text-align:left}
+.av{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:600 11.5px/1 var(--sans);display:grid;place-items:center;flex:none;letter-spacing:.02em}
+.av.lg{width:36px;height:36px;font-size:13px}
 .body{font-family:var(--serif);font-size:17px;line-height:1.65;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .body.typing:empty::before{content:"Thinking…";color:var(--ink-3);font-style:italic}
 .body.typing::after{content:"▍";color:var(--c);animation:blink 1s steps(2) infinite}
@@ -147,8 +152,24 @@ details.more>.inner{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 .notice p{margin:0 0 6px} .notice p:last-child{margin:0}
 .notice code{font-size:12.5px;background:var(--panel);padding:1px 5px;border-radius:4px;word-break:break-all}
 
-.welcome{color:var(--ink-2);max-width:56ch;font-size:16px;line-height:1.6}
+.welcome{color:var(--ink-2);max-width:62ch;font-size:16px;line-height:1.6}
 .welcome p{margin:0 0 12px}
+.welcome h2{font-size:13px;font-weight:600;color:var(--ink-2);margin:26px 0 10px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.member{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--c);border-radius:10px;padding:12px 14px}
+.member b{display:block;color:var(--ink);font-size:14.5px}
+.member>div>span{display:block;font-size:13px;color:var(--ink-3);line-height:1.4}
+.side{display:inline-block;font-style:normal;margin-top:6px;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--paper);color:var(--ink-2);border:1px solid var(--rule)}
+.member .side{display:inline-block}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.flow li{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:5px 10px;color:var(--ink-2)}
+.flow li.opt{border-style:dashed}
+.flow li+li::before{content:"→";margin-right:8px;color:var(--ink-3)}
+.after{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;padding-top:18px;border-top:1px solid var(--rule)}
+.after .hint{flex-basis:100%;margin-bottom:2px}
+.live .topic{display:none;font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.live.show-topic .topic{display:block}
+
 
 .jump{position:fixed;right:20px;bottom:calc(20px + var(--dock-h));z-index:20;border-radius:999px;box-shadow:0 4px 14px rgba(20,26,46,.18)}
 
@@ -168,13 +189,17 @@ dialog::backdrop{background:rgba(10,14,28,.45)}
 @media (max-width:900px){
   :root{--dock-h:calc(72px + env(safe-area-inset-bottom));--top-h:calc(55px + env(safe-area-inset-top))}
   body{padding-top:var(--top-h)}
-  .app{display:block}
+  .app{display:flex;flex-direction:column}
+  body:not(.viewing) main{order:-1;padding-bottom:6px}
+  body:not(.viewing) aside{padding-bottom:calc(var(--dock-h) + 24px);border-bottom:0}
+  body:not(.viewing) .motion{font-size:26px}
+  body:not(.viewing) .welcome h2,body:not(.viewing) .welcome .flow-wrap,body:not(.viewing) .welcome .roster,body:not(.viewing) .welcome p+p{display:none}
   .topbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:30;align-items:center;justify-content:space-between;gap:8px;
     background:var(--panel);border-bottom:1px solid var(--rule);padding:8px 10px 8px 16px;padding-top:calc(8px + env(safe-area-inset-top))}
   .topbar .actions{display:flex;gap:2px}
   .topbar .dot{margin:0}
   aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:18px 16px 22px;overflow:visible}
-  aside .side-head,aside .conn,aside .history,aside .theme-row{display:none}
+  aside .side-head,aside .history,aside .theme-row{display:none}
   form>.go{display:none}
   body.viewing aside{display:none}
   main{padding:22px 16px calc(var(--dock-h) + 40px)}
@@ -201,9 +226,7 @@ dialog::backdrop{background:rgba(10,14,28,.45)}
     <button class="iconbtn" id="m-history" title="Past debates" aria-label="Past debates">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
     </button>
-    <button class="iconbtn" id="m-theme" title="Switch theme" aria-label="Switch theme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-    </button>
+    <button class="iconbtn" id="m-theme" title="Switch theme" aria-label="Switch theme"></button>
   </div>
 </header>
 
@@ -211,9 +234,7 @@ dialog::backdrop{background:rgba(10,14,28,.45)}
   <aside>
     <div class="side-head">
       <div class="brand"><img src="favicon.svg" alt=""> Polemix <small id="version"></small></div>
-      <button class="iconbtn" id="theme" title="Switch theme" aria-label="Switch theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      </button>
+      <button class="iconbtn" id="theme" title="Switch theme" aria-label="Switch theme"></button>
     </div>
     <button class="conn" id="conn" type="button"><span class="dot" id="dot"></span><span id="conn-text"><b>Connecting…</b></span></button>
 
@@ -262,15 +283,21 @@ dialog::backdrop{background:rgba(10,14,28,.45)}
       <button class="btn small" id="dl-json">Download JSON</button>
       <button class="btn small" id="copy">Copy transcript</button>
       <button class="btn small" id="share" hidden>Share</button>
+      <button class="btn small" id="tb-new">New debate</button>
     </div>
     <div class="live" id="live" hidden>
+      <div class="topic" id="live-topic"></div>
       <div class="line"><span id="live-text"></span><span id="live-count"></span></div>
       <div class="progress"><b id="live-bar"></b></div>
     </div>
     <div class="floor" id="floor">
-      <div class="welcome">
+      <div class="welcome" id="welcome">
         <p>Write a motion, choose who argues it, and start the debate. The debaters take turns over several rounds, then a moderator sums up where they agree and where they don't.</p>
         <p>The debaters are played by a model running on your own computer. Nothing is sent anywhere else.</p>
+        <h2 id="roster-title">Who's debating</h2>
+        <div class="roster" id="roster"></div>
+        <div class="flow-wrap"><h2>How a debate runs</h2>
+          <ol class="flow"><li>Opening statements</li><li>Rebuttals</li><li>Closing statements</li><li>Moderator's synthesis</li><li class="opt">Judge's verdict (optional)</li></ol></div>
       </div>
     </div>
   </main>
@@ -322,11 +349,12 @@ dialog::backdrop{background:rgba(10,14,28,.45)}
   </form>
 </dialog>
 
+<template id="welcome-tpl"></template>
 <script type="application/json" id="builtin-lineups">/*LINEUPS*/</script>
 <script>
 "use strict";
 const $ = s => document.querySelector(s);
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const LINEUPS = JSON.parse($("#builtin-lineups").textContent);
 const PALETTE = ["#10b981","#f43f5e","#3b82f6","#f59e0b","#d946ef","#84cc16"];
 const EXAMPLES = [
@@ -660,7 +688,15 @@ function toggleTheme(){
   const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   const next = cur === "dark" ? "light" : "dark"; applyTheme(next); store.set("theme", next);
 }
-$("#theme").onclick = toggleTheme; $("#m-theme").onclick = toggleTheme;
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function themeIcon(){
+  const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  for (const id of ["#theme", "#m-theme"]){ $(id).innerHTML = dark ? SUN : MOON; $(id).title = $(id).ariaLabel = dark ? "Switch to light theme" : "Switch to dark theme"; }
+}
+$("#theme").onclick = $("#m-theme").onclick = () => { toggleTheme(); themeIcon(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themeIcon);
+themeIcon();
 
 // ---- setup form
 function renderExamples(){
@@ -714,7 +750,18 @@ $("#add-persona").onclick = () => {
   renderPersonas(ps); renderCast(ps);
   $("#personas").lastElementChild.querySelector("input").select();
 };
-function renderCast(list){ $("#cast").innerHTML = list.map(p => `<span style="--c:${esc(p.color)}"><i></i>${esc(p.name)}</span>`).join(""); }
+const SIDE = { for:"For the motion", against:"Against the motion", neutral:"Own view" };
+function initials(name){
+  const w = String(name).split(/\s+/).filter(Boolean);
+  if (!w.length) return "?";
+  return w.length === 1 ? w[0].slice(0, 1).toUpperCase() + w[0].slice(1, 2).toLowerCase() : (w[0][0] + w[1][0]).toUpperCase();
+}
+function renderCast(list){
+  $("#cast").innerHTML = list.map(p => `<span style="--c:${esc(p.color)}"><i></i>${esc(p.name)}</span>`).join("");
+  const r = $("#roster");
+  if (r) r.innerHTML = list.map(p => `<div class="member" style="--c:${esc(p.color)}"><span class="av lg" aria-hidden="true">${esc(initials(p.name))}</span>
+    <div><b>${esc(p.name)}</b><span>${esc(p.role || "")}</span><em class="side">${esc(SIDE[p.stance] || SIDE.neutral)}</em></div></div>`).join("");
+}
 
 // ---- connection status
 function setConn(kind, title, detail){
@@ -722,6 +769,7 @@ function setConn(kind, title, detail){
   ["#dot", "#m-dot"].forEach(s => $(s).className = "dot " + cls);
   $("#conn-text").innerHTML = `<b>${esc(title)}</b>${detail ? esc(detail) : ""}`;
   $("#m-conn").title = title;
+  if (kind === "ok" || kind === "demo") $("#first-visit")?.remove();
 }
 async function checkConnection(){
   const b = state.backend;
@@ -821,12 +869,14 @@ $("#history-dlg").addEventListener("close", () => $("aside").append($("#history-
 
 // ---- the debate floor
 let speech = null, buf = "", order = [], lastRound = 0, progress = { done:0, total:1 };
+const PHASE_LABEL = { opening:"Opening statement", rebuttal:"Rebuttal", closing:"Closing statement" };
+const ROUND_LABEL = { opening:"Opening statements", rebuttal:"Rebuttals", closing:"Closing statements" };
 function side(name){ return order.length === 2 && order.indexOf(name) === 1 ? "right" : ""; }
 function startSpeech(ev){
-  if (ev.round && ev.round !== lastRound){ lastRound = ev.round; $("#floor").insertAdjacentHTML("beforeend", `<div class="round-mark">Round ${ev.round}</div>`); }
+  if (ev.round && ev.round !== lastRound){ lastRound = ev.round; $("#floor").insertAdjacentHTML("beforeend", `<div class="round-mark">Round ${ev.round} · ${esc(ROUND_LABEL[ev.phase] || ev.phase || "")}</div>`); }
   const el = document.createElement("div");
   el.className = "speech " + side(ev.speaker); el.style.setProperty("--c", ev.color);
-  el.innerHTML = `<div class="who">${esc(ev.speaker)} <em>${esc(ev.phase)}</em></div><div class="body typing"></div>`;
+  el.innerHTML = `<div class="who"><span class="av" aria-hidden="true">${esc(initials(ev.speaker))}</span><span>${esc(ev.speaker)}</span> <em>${esc(PHASE_LABEL[ev.phase] || ev.phase || "")}</em></div><div class="body typing"></div>`;
   $("#floor").append(el); speech = el.querySelector(".body"); buf = "";
 }
 function startSynthesis(ev){
@@ -841,6 +891,30 @@ function renderVerdict(v, debaters){
     `<div class="score" style="--c:${esc(colors[n] || "var(--brass)")}"><span>${esc(n)}</span><div class="bar"><b style="width:${s * 10}%"></b></div><span>${s}/10</span></div>`).join("");
   $("#floor").insertAdjacentHTML("beforeend", `<div class="verdict"><h3>Judge's verdict</h3>
     ${v.winner ? `<div class="win">${v.winner === "draw" ? "A draw" : esc(v.winner) + " wins"}</div>` : ""}${rows}${v.reasoning ? `<p>${esc(v.reasoning)}</p>` : ""}</div>`);
+}
+function afterActions(){
+  $("#floor").querySelector(".after")?.remove();
+  const done = state.debate?.status === "completed";
+  $("#floor").insertAdjacentHTML("beforeend", `<div class="after"><span class="hint">${done ? "Debate finished and saved." : "What was said so far is saved."}</span>
+    <button class="btn primary small" data-after="again">Debate it again</button>
+    <button class="btn small" data-after="new">New debate</button>
+    <button class="btn small" data-after="copy">Copy transcript</button></div>`);
+  const box = $("#floor").querySelector(".after");
+  box.querySelector('[data-after="again"]').onclick = () => { $("#topic").value = state.debate.topic; $("#setup").requestSubmit(); };
+  box.querySelector('[data-after="new"]').onclick = newDebate;
+  box.querySelector('[data-after="copy"]').onclick = () => $("#copy").click();
+  keepUp();
+}
+function newDebate(){
+  if (state.controller) return toast("Stop the current debate first");
+  resetFloor(); state.debate = null; state.key = null; state.markdown = "";
+  $("#headline").textContent = "What should we argue about?"; $("#headline").classList.add("placeholder");
+  $("#meta").innerHTML = ""; document.title = "Polemix";
+  $("#floor").append($("#welcome-tpl").content.cloneNode(true));
+  renderCast(readPersonas());
+  history.replaceState(null, "", location.pathname + location.search);
+  setViewing(false); markCurrent(); scrollTo(0, 0);
+  if (!isPhone()) $("#topic").focus();
 }
 function notice(html, soft){ $("#floor").insertAdjacentHTML("beforeend", `<div class="notice${soft ? " soft" : ""}">${html}</div>`); }
 function setHeader(d){
@@ -858,6 +932,7 @@ function renderSaved(d, key){
   if (d.error) notice(`<p>${esc(d.error)}</p>`);
   if (d.status === "stopped") notice("<p>This debate was stopped before it finished.</p>", true);
   state.debate = d; state.markdown = d.markdown || toMarkdown(d); state.key = key;
+  afterActions();
   $("#toolbar").hidden = false; setViewing(true); markCurrent();
   history.replaceState(null, "", "#d=" + encodeURIComponent(key));
 }
@@ -875,7 +950,7 @@ function updateDock(){
 }
 $("#dock-go").onclick = () => {
   if (state.controller) return state.controller.abort();
-  if (document.body.classList.contains("viewing")){ setViewing(false); scrollTo(0, 0); $("#topic").focus(); return; }
+  if (document.body.classList.contains("viewing")){ newDebate(); return; }
   $("#setup").requestSubmit();
 };
 
@@ -933,11 +1008,12 @@ $("#setup").onsubmit = async e => {
     else notice(`<p>${esc(err.message)}</p>`);
   } finally {
     state.controller = null; $("#live").hidden = true; $("#jump").hidden = true; updateDock(); loadHistory();
+    if (state.debate && !$("#floor .after") && $("#floor .speech")) afterActions();
   }
 };
 function handle(ev){
   switch (ev.type){
-    case "start": state.debate = ev.debate; setHeader(ev.debate); break;
+    case "start": state.debate = ev.debate; setHeader(ev.debate); $("#live-topic").textContent = ev.debate.topic; break;
     case "turn_start": startSpeech(ev); break;
     case "synthesis_start": startSynthesis(ev); break;
     case "token":
@@ -957,11 +1033,11 @@ function handle(ev){
       $("#toolbar").hidden = !ev.debate.turns.length;
       state.markdown = toMarkdown(ev.debate);
       if (ev.file) history.replaceState(null, "", "#d=" + encodeURIComponent(ev.file));
-      if (ev.debate.status === "completed") toast("Debate saved");
       if (ev.debate.status === "stopped" && !state.stopShown){
         state.stopShown = true; if (speech) speech.classList.remove("typing");
         notice("<p>Debate stopped. What was said so far has been saved.</p>", true);
       }
+      if (ev.debate.turns.length) afterActions();
       break;
   }
   if (state.debate) setLive(ev);
@@ -977,6 +1053,9 @@ $("#dl-md").onclick = () => download(baseName() + ".md", state.markdown, "text/m
 $("#dl-json").onclick = () => { const { markdown, ...d } = state.debate; download(baseName() + ".json", JSON.stringify(d, null, 2), "application/json"); };
 $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(state.markdown); toast("Transcript copied"); } catch { toast("Copy isn't available here — use Download"); } };
 if (navigator.share) $("#share").hidden = false;
+$("#tb-new").onclick = newDebate;
+// Show the motion in the sticky progress bar once the big headline has scrolled away.
+new IntersectionObserver(([e]) => $("#live").classList.toggle("show-topic", !e.isIntersecting), { rootMargin:"-80px 0px 0px 0px" }).observe($("#headline"));
 $("#share").onclick = async () => {
   try {
     const file = new File([state.markdown], baseName() + ".md", { type:"text/markdown" });
@@ -987,6 +1066,7 @@ $("#share").onclick = async () => {
 
 // ---- start-up
 async function init(){
+  $("#welcome-tpl").innerHTML = $("#welcome").outerHTML;
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $("#kbd-hint").textContent = "Press ⌘+Enter to start from the motion box.";
   state.lineupId = store.get("lineup", LINEUPS[0].id);
   if (!LINEUPS.some(l => l.id === state.lineupId)) state.lineupId = LINEUPS[0].id;
@@ -1003,9 +1083,9 @@ async function init(){
   if (m) openSaved(decodeURIComponent(m[1]));
   else if (!ok && state.backend.kind === "browser" && !store.get("seen", false)){
     store.set("seen", true);
-    notice(`<p><b>No model found on this computer yet.</b> Polemix needs LM Studio or Ollama running locally.</p>
-      <p><button class="linkbtn" onclick="openConn()">Set up a connection</button> &nbsp;or&nbsp; <button class="linkbtn" id="try-demo">try demo mode</button></p>`, true);
-    $("#try-demo").onclick = () => { store.set("conn", { ...state.backend.cfg(), demo:true }); checkConnection(); toast("Demo mode is on"); };
+    $("#floor").insertAdjacentHTML("afterbegin", `<div class="notice soft" id="first-visit"><p><b>No model found on this computer yet.</b> Polemix needs LM Studio or Ollama running locally.</p>
+      <p><button class="linkbtn" onclick="openConn()">Set up a connection</button> &nbsp;or&nbsp; <button class="linkbtn" id="try-demo">try demo mode</button></p></div>`);
+    $("#try-demo").onclick = () => { store.set("conn", { ...state.backend.cfg(), demo:true }); checkConnection(); $("#first-visit")?.remove(); toast("Demo mode is on"); };
   }
 }
 init().catch(e => notice("<p>Polemix couldn't start: " + esc(e.message) + "</p>"));

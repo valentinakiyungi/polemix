@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 — 2026-12-22
+
+- Phones: the start screen now explains Polemix and shows the connection status before the form, so a first-time visitor knows what it is and whether a model is connected.
+- See who's debating before you start: cards with each debater's role and side, plus a "How a debate runs" strip.
+- Speeches have colored avatars and readable stages ("Opening statement", "Round 2 · Rebuttals").
+- The sticky progress bar shows the motion once the headline scrolls away.
+- After a debate: "Debate it again", "New debate" and "Copy transcript". "New debate" now clears the old debate on phones too.
+- The first-visit "No model found" message disappears once demo mode or a model is connected.
+- Example motions wrap neatly; the theme button shows a sun or moon for the theme it switches to.
+
 ## 1.1.0 — 2026-11-02
 
 - The web app now works on its own, without the Python server: it runs debates in the browser and talks directly to LM Studio or Ollama on your computer. Published to GitHub Pages.
